@@ -1,0 +1,29 @@
+name: Release
+
+# Swift Package Index discovers new releases from semver tags.
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" --title "v${GITHUB_REF_NAME}" --generate-notes --latest
+      - name: Check Swift Package Index
+        run: |
+          status="$(curl -s -o /dev/null -w '%{http_code}' "https://swiftpackageindex.com/${{ github.repository }}")"
+          if [ "$status" = "200" ]; then
+            echo "Swift Package Index is tracking this package: https://swiftpackageindex.com/${{ github.repository }}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Add this package at https://swiftpackageindex.com/add-a-package"
+          fi
