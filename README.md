@@ -3,7 +3,7 @@
 </p>
 <h1 align="center">TabBarKit</h1>
 <p align="center">A native tab bar. Your documents, your state.</p>
-<p align="center"><strong>Swift 6.4 · macOS 27+ · SwiftUI · No external dependencies</strong></p>
+<p align="center"><strong>Swift 6.3+ · macOS 26+ · SwiftUI · No external dependencies</strong></p>
 
 [![CI](https://github.com/emmanuel-defreitas/TabBarKit/actions/workflows/ci.yml/badge.svg)](https://github.com/emmanuel-defreitas/TabBarKit/actions/workflows/ci.yml)
 
@@ -11,7 +11,7 @@
 
 [Quick start](#quick-start) · [Customization](#customize-the-tab) · [Demo](#see-it-in-motion) · [Testing](#testing)
 
-Build a SwiftUI toolbar with draggable tabs, a pinned group, editable titles, context menus and hover previews. The package uses Apple frameworks only. Swift 6.4 and Xcode 27 are required.
+Build a SwiftUI toolbar with draggable tabs, a pinned group, editable titles, context menus and hover previews. The package uses Apple frameworks only. Swift 6.3+ and Xcode 26 are required.
 
 | Product | Platforms | Responsibility |
 | --- | --- | --- |
